@@ -1,0 +1,71 @@
+DOCUMENTO DI PROGETTAZIONE INGEGNERISTICA: CONFIGURAZIONE RAZZO_1
+
+La progettazione di un razzo modellistico è una sfida ingegneristica che si gioca sul delicato equilibrio tra aerodinamica, pesi e vincoli strutturali.
+
+Scelta del diametro:
+
+In questo contesto, la scelta di un diametro esterno del corpo del razzo pari a 50 mm, il giusto compromesso per una costruzione manuale partendo da zero, specialmente se non si ha a disposizione una stampante 3D.
+
+4 vantaggi strategici fondamentali:
+
+1. Spazio per il carico utile ed elettronica:
+Offre l'abitabilità interna necessaria per alloggiare futuri upgrade come schede Arduino, servomotori o sensori di accelerazione e giroscopi (IMU) per la telemetria di volo, evitando le saldature miniaturizzate e i passaggi di cavi complessi tipici dei tubi più stretti.
+
+2. Reperibilità dei materiali a costo zero:
+È una misura standard facilissima da trovare in oggetti comuni e leggeri come i tubi da spedizione in cartone rigido ecc.
+
+3. Facilità costruttiva dell'ogiva:
+Sviluppare e ritagliare il cono di cartoncino per una base da 50 mm permette di gestire lo spicchio con precisione.
+
+4. Alloggiamento ottimale del motore:
+I motori commerciali più diffusi (come i Klima o gli Estes di classe C o D) hanno diametri standard di 18 mm o 24 mm.
+All'interno di un corpo da 50 mm, il tubo di supporto del motore si inserisce perfettamente, lasciando lo spazio ideale per i dischi di centraggio in cartone che lo bloccano stabilmente sull'asse centrale.
+
+Ogiva conica:
+
+La lunghezza dell'ogica conica è di 20 cm, con un rapporto 4:1 rispetto al diametro del corpo centrale, permette di 
+
+1) Ridurre al minimo la resistenza aerodinamica di forma generata dall'impatto con il flusso d'aria.
+2) Garantire lo spazio interno utile 
+3) Ottimizzazione della stabilità globale
+
+Lunghezza corpo:
+
+La lunghezza totale del tubo principale si attesta sui 50 cm (esclusa l'ogiva), per rispettare un rapporto di snellezza rende molto più semplice il bilanciamento tra il Centro di Gravità (CG) e il Centro di Pressione (CP) all'interno del software di simulazione OpenRocket. 
+
+
+Spessore:
+
+Passando alle proprietà strutturali del modello, lo spessore ideale delle pareti per un tubo in cartoncino rigido è di 1 mm
+Tranne per le 
+
+Dal punto di vista della fisica del volo, uno spessore di 1 mm di cartoncino pressato garantisce il giusto momento d'inerzia strutturale per resistere alla pressione di ristagno (la compressione aerodinamica sulla punta durante l'accelerazione), che farebbe accartocciare all'istante un foglio di carta comune da 0,1 mm. Questo valore rappresenta il perfetto compromesso tra peso e robustezza:
+- Se la struttura fosse inferiore a 0,5 mm rischierebbe di distruggersi all'atterraggio o di piegarsi durante l'assemblaggio.
+- Se invece superasse i 2 mm, l'ogiva diventerebbe inutilmente pesante, rubando energia al motore e spostando il Centro di Gravità troppo in avanti. Questa condizione di "iper-stabilità" costringerebbe il razzo a girarsi violentemente controvento appena lasciata la rampa di lancio (fenomeno noto come weathercocking).
+
+Inizialmente, la simulazione dovrebbe mostrare un peso dell'ogiva intorno ai 10-15 grammi, che potrà essere eventualmente corretto in seguito con il valore reale della bilancia tramite la funzione di Override.
+
+
+FINITURA SUPERFICIALE E REQUISITI SIMULAZIONE (OPENROCKET)
+
+Infine, le prestazioni del razzo sono pesantemente influenzate dalla finitura superficiale. Il cartone grezzo è per natura poroso, ruvido e igroscopico (tende ad assorbire l'umidità dell'aria o del terreno, ammorbidendosi). Quando il razzo si muove ad alta velocità, l'aria scorre lungo le pareti creando uno strato limite (boundary layer): una superficie ruvida anticipa la transizione del flusso da laminare a turbolento a causa di micro-turbolenze microscopiche, aumentando l'attrito superficiale (Skin Friction Drag). Una superficie perfettamente liscia, invece, minimizza la resistenza, regalando traiettorie più tese e un apogeo più alto.
+
+Per ottenere una finitura ottimale senza attrezzature industriali, si segue un processo artigianale in tre fasi:
+1. Sigillatura dei pori: Si applica una mano di fondo riempitivo (Primer) acrilico spray o turapori da legno per impermeabilizzare il cartone ed evitare che assorba la vernice successiva gonfiandosi.
+2. Carteggiatura progressiva: Una volta asciutto, si leviga la superficie con carta abrasiva passando progressivamente dalla grana 400 alla 600, fino alla 800, finché il componente non risulta completamente liscio al tatto.
+3. Verniciatura finale lucida: Si applica uno smalto acrilico lucido (Glossy) con passate rapide a 20 cm di distanza. Le vernici lucide creano una pellicola uniforme, a differenza di quelle opache (Matt) che contengono agenti che rendono la superficie microscopicamente rugosa per disperdere la luce.
+
+In OpenRocket, la qualità del lavoro manuale modifica direttamente il calcolo del coefficiente di resistenza (Cd) attraverso l'impostazione del menu "Component finish":
+
+-----------------------------------------------------------------------------------------
+Opzione su OpenRocket   | Rugosità equivalente | Corrispondenza reale
+-----------------------------------------------------------------------------------------
+Rough (Ruvido)          | 60 µm                | Cartone grezzo, polistirolo non trattato
+Regular (Regolare)      | 20 µm                | Verniciatura spray senza carteggiatura
+Smooth (Liscio)         | 2 µm                 | Vernice lucida carteggiata (Target ideale)
+Polished (Lucido)       | 0.5 µm               | Finitura da competizione, ceratura lucida
+-----------------------------------------------------------------------------------------
+
+Sebbene l'obiettivo teorico sia lo Smooth inglese (2 µm), la traduzione italiana all'interno del menu di OpenRocket presenta una piccola incongruenza terminologica che inverte i concetti. L'opzione corretta da spuntare nel software è infatti "Lucidato (2 µm)", che corrisponde esattamente allo standard Smooth (ideale per un ottimo lavoro manuale su cartone), mentre la voce "Finished/polished surface (0,5 µm)" rappresenta una finitura a specchio industriale (fibra di vetro o plastiche stampate a iniezione) irraggiungibile a mano e che richiederebbe così tante mani di vernice da appesantire inutilmente il mezzo.
+
+Selezionando correttamente "Lucidato (2 µm)", il simulatore riconoscerà l'efficienza della finitura, mostrando un incremento sensibile dell'apogeo rispetto a un modello lasciato grezzo.
